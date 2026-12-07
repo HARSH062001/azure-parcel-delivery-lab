@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block content %}
+<h1>Parcel tracker</h1>
+{% if drivers %}
+<h2>Create and assign a parcel</h2>
+<form method="post" action="{{ url_for('parcels.create') }}">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Tracking ID <input name="tracking_id" placeholder="NCL-1001" pattern="NCL-[0-9]{4,10}" required></label>
+<label>Assigned driver <select name="driver_id" required>{% for id,name in drivers.items() %}<option value="{{ id }}">{{ name }}</option>{% endfor %}</select></label>
+<button type="submit">Create parcel</button>
+</form>
+{% endif %}
+<h2>Visible parcels</h2>
+<div class="scroll"><table><thead><tr><th>Tracking ID</th><th>Status</th><th>Driver</th></tr></thead><tbody>
+{% for parcel in parcels %}<tr><td><a href="{{ url_for('parcels.detail',tracking_id=parcel.RowKey) }}">{{ parcel.RowKey }}</a></td><td>{{ parcel.Status }}</td><td>{{ parcel.AssignedDriverName }}</td></tr>
+{% else %}<tr><td colspan="3">No parcels available for this account.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

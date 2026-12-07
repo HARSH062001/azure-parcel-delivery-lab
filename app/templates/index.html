@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newcastle Parcel Co.</title>
+<style>
+body {font: 18px/1.6 system-ui,sans-serif; margin: 3rem auto; padding: 0 1.5rem; max-width: 760px; color: #163343; background: #f5f8f9;}
+main {background:white; padding:2rem; border:1px solid #d7e1e5; border-radius:12px;}
+a {color:#075c65;} button {font:inherit; background:#075c65;color:white;border:0;border-radius:5px;padding:.5rem 1rem;cursor:pointer;}
+.label {color:#41616d;font-size:.9rem;} h1 {line-height:1.2;}
+</style>
+<main>
+<p class="label">FICTIONAL COURIER / PERSONAL AZURE LAB</p>
+<h1>Newcastle Parcel Co.</h1>
+{% if user %}
+<h2>Welcome, {{ user.name }}</h2>
+<p>Assigned application roles: <strong>{{ user.roles | join(', ') }}</strong></p>
+<p><a href="{{ url_for('parcels.index') }}">Open parcel tracker</a></p>
+<form method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<button type="submit">End local app session</button>
+</form>
+<p class="label">This ends this app's session. Your Microsoft browser session may remain signed in.</p>
+{% else %}
+<p>Staff sign-in for the parcel tracking and proof-of-delivery lab.</p>
+<a href="{{ url_for('login') }}">Sign in with Microsoft Entra</a>
+{% endif %}
+</main>
+</html>

@@ -1,0 +1,11 @@
+Flask>=3.1,<4
+gunicorn>=23,<24; sys_platform != 'win32'
+Flask-Session>=0.8,<0.9
+cachelib>=0.13,<0.14
+msal>=1.34,<2
+python-dotenv>=1.1,<2
+azure-identity>=1.25,<2
+azure-data-tables>=12.7,<13
+azure-storage-blob>=12.27,<13
+azure-storage-queue>=12.14,<13
+Pillow>=12,<13

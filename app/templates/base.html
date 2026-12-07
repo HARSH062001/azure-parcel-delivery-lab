@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newcastle Parcel Co.</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;margin:2rem auto;padding:0 1rem;max-width:980px;color:#163343;background:#f5f8f9}main{background:white;padding:2rem;border:1px solid #d7e1e5;border-radius:12px}a{color:#075c65}button{font:inherit;background:#075c65;color:white;border:0;border-radius:5px;padding:.5rem 1rem;cursor:pointer}input,select{font:inherit;padding:.35rem;max-width:100%;box-sizing:border-box}label{display:block;margin:.7rem 0}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6rem;border-bottom:1px solid #d7e1e5}.label{font-size:.9rem;color:#41616d}img{max-width:100%;height:auto}h1{line-height:1.2}nav{display:flex;gap:1rem;flex-wrap:wrap}.scroll{overflow-x:auto}
+</style>
+<main>
+<p class="label">FICTIONAL COURIER / PERSONAL AZURE LAB</p>
+<nav><a href="{{ url_for('home') }}">Home / session</a><a href="{{ url_for('parcels.index') }}">Parcels</a></nav>
+{% if session.get('user') %}<p class="label">{{ session.user.name }} · {{ session.user.roles | join(', ') }}</p>{% endif %}
+{% block content %}{% endblock %}
+</main></html>
